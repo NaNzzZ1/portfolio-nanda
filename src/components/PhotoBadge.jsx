@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import portrait from '../assets/nandana-fawaz.jpg'
 import webPortrait from '../assets/nandana-fawaz.webp'
@@ -48,29 +48,29 @@ function Portrait() {
 const hookOffset = 0.049
 const restingAngle = 2.5 * Math.PI / 180
 
+const restingTilt = 6 * Math.PI / 180
+const limit = (n, max) => Math.max(-max, Math.min(max, n))
+
 export default function PhotoBadge() {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
   const rig = useRef(null)
-  const tether = useRef({ x: 0, y: 0 })
+  const tether = useRef({})
   const pointer = useRef(null)
   const dragged = useRef(false)
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
+  const frame = useRef(0)
+  const pose = useRef({ x: 0, y: 0, tilt: restingTilt })
 
-  // Translate the whole card. Only the strap rotates, around the clasp.
-  function placeCard() {
-    if (!rig.current) return
-    const dx = tether.current.x - x.get()
-    const dy = tether.current.y + y.get()
+  function placeCard(x, y, tilt) {
     const { style } = rig.current
-    style.transform = `translate3d(${x.get()}px, ${y.get()}px, 0)`
+    const dx = tether.current.x - x
+    const dy = tether.current.y + y
+    pose.current = { x, y, tilt }
+    style.transform = `translate3d(${x}px, ${y}px, 0)`
+    style.setProperty('--card-angle', tilt + 'rad')
     style.setProperty('--strap-length', Math.hypot(dx, dy) + 'px')
     style.setProperty('--strap-angle', Math.atan2(dx, dy) + 'rad')
   }
-
-  useMotionValueEvent(x, 'change', placeCard)
-  useMotionValueEvent(y, 'change', placeCard)
 
   useLayoutEffect(() => {
     const stage = rig.current.parentElement
@@ -78,8 +78,9 @@ export default function PhotoBadge() {
     function measure() {
       const box = stage.getBoundingClientRect()
       const drop = box.top + box.height * hookOffset - hero.getBoundingClientRect().top
-      tether.current = { x: drop * Math.tan(restingAngle), y: drop }
-      placeCard()
+      tether.current = { x: drop * Math.tan(restingAngle), y: drop, height: box.height }
+      const { x, y, tilt } = pose.current
+      placeCard(x, y, tilt)
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -87,59 +88,108 @@ export default function PhotoBadge() {
     observer.observe(hero)
     return () => {
       observer.disconnect()
-      x.stop()
-      y.stop()
+      cancelAnimationFrame(frame.current)
     }
-  }, [x, y])
+  }, [])
 
   function grab(event) {
     if (event.button !== 0 || !event.isPrimary || pointer.current) return
     event.currentTarget.setPointerCapture(event.pointerId)
-    x.stop()
-    y.stop()
+    cancelAnimationFrame(frame.current)
+    const box = rig.current.getBoundingClientRect()
     pointer.current = {
       id: event.pointerId,
-      left: event.pageX - x.get(),
-      top: event.pageY - y.get(),
-      startX: event.pageX,
-      startY: event.pageY,
+      start: pose.current,
+      startX: event.pageX, startY: event.pageY,
+      gripX: event.clientX - box.left - box.width / 2,
+      gripY: event.clientY - box.top - box.height * hookOffset,
+      time: event.timeStamp, speed: 0,
     }
     rig.current.dataset.moving = ''
     dragged.current = false
   }
 
   function move(event) {
-    const start = pointer.current
-    if (start?.id !== event.pointerId) return
-    if (Math.hypot(event.pageX - start.startX, event.pageY - start.startY) > 4) {
-      dragged.current = true
+    const p = pointer.current
+    if (p?.id !== event.pointerId) return
+    const dx = event.pageX - p.startX
+    const dy = event.pageY - p.startY
+    if (Math.hypot(dx, dy) > 4) dragged.current = true
+
+    // Rotate around the grabbed point, then solve for the new clasp position.
+    const reach = tether.current.height * .8
+    const tilt = reduceMotion ? restingTilt : restingTilt -
+      .62 * Math.tanh((p.start.x + dx) / reach) +
+      (p.start.tilt - restingTilt + .62 * Math.tanh(p.start.x / reach)) *
+      Math.exp(-Math.hypot(dx, dy) / (reach * .35))
+    const angle = tilt - p.start.tilt
+    const c = 1 - Math.cos(angle)
+    const s = Math.sin(angle)
+    const x = p.start.x + dx + c * p.gripX + s * p.gripY
+    const y = p.start.y + dy + c * p.gripY - s * p.gripX
+    const elapsed = Math.max(8, event.timeStamp - p.time)
+    p.speed = .45 * p.speed + .55 * (x - pose.current.x) * 1000 / elapsed
+    p.time = event.timeStamp
+    placeCard(x, y, tilt)
+  }
+
+  function settle() {
+    placeCard(0, 0, restingTilt)
+    delete rig.current.dataset.moving
+  }
+
+  function swingBack(speed) {
+    cancelAnimationFrame(frame.current)
+    rig.current.dataset.moving = ''
+    const anchor = tether.current
+    const dx = anchor.x - pose.current.x
+    const dy = anchor.y + pose.current.y
+    const rest = Math.hypot(anchor.x, anchor.y)
+    let length = Math.hypot(dx, dy)
+    let angle = Math.atan2(dx, dy) - restingAngle
+    let tilt = pose.current.tilt - restingTilt
+    let omega = limit(-speed / Math.max(length, rest), 3.8)
+    let stretchSpeed = 0
+    let tiltSpeed = 0
+    let last = performance.now()
+
+    // Integrate a damped pendulum, elastic ribbon and a separate swivel.
+    function tick(now) {
+      let remaining = Math.max(0, Math.min(.064, (now - last) / 1000))
+      last = now
+      while (remaining > 0) {
+        const dt = Math.min(remaining, 1 / 120)
+        remaining -= dt
+        stretchSpeed += ((rest - length) * 110 - 19 * stretchSpeed) * dt
+        length += stretchSpeed * dt
+        const gravity = 51 * rest / Math.max(rest, length)
+        // Even when lifted above the anchor, return on the same side.
+        omega -= (gravity * Math.sin(limit(angle, Math.PI / 2)) + 5 * omega) * dt
+        angle += omega * dt
+        tiltSpeed += ((.52 * Math.sin(angle) - tilt) * 125 - 12 * tiltSpeed) * dt
+        tilt += tiltSpeed * dt
+      }
+      if (Math.abs(length - rest) < .1 && Math.abs(stretchSpeed) < 1 &&
+          Math.abs(angle) < .001 && Math.abs(omega) < .008 &&
+          Math.abs(tilt) < .001 && Math.abs(tiltSpeed) < .01) return settle()
+      placeCard(anchor.x - length * Math.sin(restingAngle + angle),
+        length * Math.cos(restingAngle + angle) - anchor.y, restingTilt + tilt)
+      frame.current = requestAnimationFrame(tick)
     }
-    x.set(event.pageX - start.left)
-    y.set(event.pageY - start.top)
+    frame.current = requestAnimationFrame(tick)
   }
 
   function release(event) {
-    if (pointer.current?.id !== event.pointerId) return
+    const p = pointer.current
+    if (p?.id !== event.pointerId) return
     pointer.current = null
-    if (reduceMotion) {
-      x.set(0)
-      y.set(0)
-      delete rig.current.dataset.moving
-      return
-    }
-    const spring = { type: 'spring', velocity: 0, mass: 1.1 }
-    Promise.all([
-      animate(x, 0, { ...spring, stiffness: 112, damping: 12 }),
-      animate(y, 0, { ...spring, stiffness: 166, damping: 18 }),
-    ]).then(() => {
-      if (rig.current && !pointer.current) delete rig.current.dataset.moving
-    })
+    if (reduceMotion) return settle()
+    swingBack(p.speed * Math.exp(-(event.timeStamp - p.time) / 65))
   }
 
   function swing(event) {
-    if (reduceMotion || (dragged.current && event.detail > 0)) return
-    delete rig.current.dataset.moving
-    animate(x, 0, { type: 'spring', velocity: 480, stiffness: 105, damping: 10 })
+    if (reduceMotion || pointer.current || (dragged.current && event.detail > 0)) return
+    swingBack(390)
   }
 
   return (
