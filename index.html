@@ -1,13 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2306b6d4'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>Nandana Fawaz Al'Aziz — Portfolio</title>
+    <meta name="theme-color" content="#101112" />
+    <meta name="description" content="Portofolio Nandana Fawaz Al'Aziz, mahasiswa Computer Science di BINUS University. Lihat proyek software engineering, AI, dan machine learning, serta unduh CV." />
+    <meta property="og:title" content="Nandana Fawaz Al'Aziz | Software Engineer" />
+    <meta property="og:description" content="Proyek, pengalaman, dan CV Nandana Fawaz Al'Aziz, mahasiswa Computer Science di BINUS University." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/mark.svg" />
+    <link rel="preload" as="image" type="image/webp" href="/src/assets/nandana-fawaz.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2" crossorigin />
+    <title>Nandana Fawaz Al'Aziz | Software Engineer</title>
+    <script>
+      try {
+        if (localStorage.getItem('nandana-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

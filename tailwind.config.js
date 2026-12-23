@@ -1,16 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      colors: {
-        accent: {
-          DEFAULT: "#06b6d4",
-          hover: "#0891b2",
-        },
-      },
+      colors: { accent: 'var(--accent)' },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Geist', 'system-ui', 'sans-serif'],
+        display: ['Unbounded', 'Geist', 'system-ui', 'sans-serif'],
       },
     },
   },

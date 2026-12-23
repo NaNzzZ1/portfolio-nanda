@@ -1,115 +1,83 @@
 {
   "nav": {
-    "links": [
-      { "label": "About", "href": "#about" },
-      { "label": "Skills", "href": "#skills" },
-      { "label": "Projects", "href": "#projects" },
-      { "label": "Experience", "href": "#experience" },
-      { "label": "Contact", "href": "#contact" }
-    ],
-    "cta": "Let's talk"
+    "title": "Main navigation",
+    "skip": "Skip to content",
+    "hero": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "Ganti ke bahasa Indonesia",
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode",
+    "top": "Back to top"
   },
   "hero": {
-    "welcome": "Welcome",
-    "availability": "Available for opportunities",
-    "viewProjects": "View projects"
-  },
-  "profile": {
-    "name": "Nandana Fawaz Al'Aziz",
-    "title": "3rd-year CS Undergraduate BINUS University",
-    "bio": "A 3rd-year Computer Science student at BINUS University with a strong interest in AI, Machine Learning, Data Analysis, and Software Development."
+    "availability": "Open to internships",
+    "intro": "Computer Science student at BINUS University focused on software development, AI, and machine learning.",
+    "download": "Download CV",
+    "portrait": "Portrait of Nandana Fawaz Al'Aziz",
+    "badge": "Drag or swing the ID badge",
+    "drag": "Drag me!",
+    "tools": "Technologies I use"
   },
   "about": {
-    "sectionKicker": "About me",
-    "sectionTitle": "Get to know me",
-    "status": "Open to internship · Based in Indonesia",
-    "quickFacts": "Quick facts",
+    "title": "About me",
+    "intro": "I’m interested in how computers interpret images and read between the lines.",
+    "body": "I’m in my third year at BINUS University. In my coursework, I’ve used convolutional neural networks to analyze chest X-rays and language models to study harmful comments on social media.",
+    "location": "Indonesia",
     "education": "Education",
-    "interests": "Areas of Interest",
-    "paragraphs": [
-      "Hi, I'm Nandana Fawaz Al'Aziz, a BINUS University student with a deep passion for technology and software development. I enjoy learning new things, working in teams, and building my skills in programming and systems analysis.",
-      "Currently, I'm focused on improving my abilities in software development, particularly Java, web development, and databases.",
-      "I'm open to learning opportunities, project collaborations, internships, and career development in the technology field."
-    ],
-    "facts": {
-      "location": "Based in Indonesia",
-      "university": "CS At BINUS University",
-      "field": "Software Engineering",
-      "status": "Currently studying"
-    }
+    "graduation": "Expected graduation in 2028",
+    "highSchool": "Senior high school"
   },
-  "education": [
-    { "school": "BINUS University", "detail": "Computer Science", "period": "Present", "currentLabel": "Now" },
-    { "school": "SMAN 12 Tangerang Selatan", "detail": "Senior High School", "period": "Senior High School", "currentLabel": "" }
-  ],
-  "interests": [
-    { "name": "AI" },
-    { "name": "Machine Learning" },
-    { "name": "Computer Vision" },
-    { "name": "LLM" },
-    { "name": "Data Analysis" },
-    { "name": "Software Engineering" }
-  ],
   "skills": {
-    "sectionKicker": "Skills",
-    "sectionTitle": "What I work with",
-    "categories": [
-      { "title": "Programming", "items": ["Python", "Java", "C", "C++"] },
-      { "title": "AI / Machine Learning", "items": ["PyTorch", "TensorFlow", "ResNet50", "EfficientNetB0", "CNN", "Image Classification"] },
-      { "title": "Data & Analysis", "items": ["EDA", "Data Cleaning", "Classification", "Confusion Matrix", "ROC-AUC", "Statistical Testing"] },
-      { "title": "Database", "items": ["MySQL", "SQL", "ERD", "Database Design", "Normalization"] },
-      { "title": "Tools", "items": ["Figma", "Git", "Android Studio", "VS Code", "Eclipse"] }
-    ]
+    "title": "Skills",
+    "code": "Programming",
+    "ai": "AI & machine learning",
+    "data": "Data analysis",
+    "database": "Databases",
+    "tools": "Tools & design",
+    "classification": "Image classification",
+    "cleaning": "Data cleaning",
+    "stats": "statistical testing",
+    "normalization": "normalization",
+    "design": "Database design"
   },
   "projects": {
-    "sectionKicker": "Projects",
-    "sectionTitle": "Selected work",
-    "meta": { "impact": "Impact", "year": "Year", "status": "Status", "completed": "Completed", "focus": "Focus", "techStack": "Tech Stack" },
-    "items": [
-      {
-        "title": "TB Detection", "subtitle": "Deep Learning for Medical Imaging",
-        "description": "A deep learning system to automatically detect Tuberculosis from lung X-ray images using modern CNN architectures with comprehensive model evaluation.",
-        "meta": { "role": "Data Analyst / ML", "impact": "Medical Imaging", "timeline": "2024" },
-        "tech": [{ "name": "CNN" }, { "name": "ResNet50" }, { "name": "EfficientNetB0" }, { "name": "Grad-CAM" }],
-        "focus": ["X-ray image analysis", "Model evaluation"]
-      },
-      {
-        "title": "PlanIt", "subtitle": "Venue & Event Organizer Discovery",
-        "description": "A mobile application to discover nearby venues and event organizers with an intuitive interface and personalized recommendation system.",
-        "meta": { "role": "UI/UX Designer", "impact": "Mobile App", "timeline": "2024" },
-        "tech": [{ "name": "Figma" }, { "name": "Mobile UI" }, { "name": "Design System" }],
-        "focus": ["Home", "Explore", "Activity", "Profile"]
-      },
-      {
-        "title": "AI Toxicity Detection", "subtitle": "Implicit Toxicity in Social Media",
-        "description": "Research on implicit toxicity detection in social media using NLP and Large Language Model approaches with contextual augmentation.",
-        "meta": { "role": "Researcher", "impact": "NLP Research", "timeline": "2025" },
-        "tech": [{ "name": "NLP" }, { "name": "LLM" }, { "name": "Contextual Aug." }],
-        "focus": ["Implicit toxicity", "Social media analysis"]
-      }
-    ]
+    "title": "Selected projects",
+    "tb": {
+      "title": "TB detection",
+      "role": "Data analysis & machine learning",
+      "text": "I designed a system to classify chest X-rays for signs of tuberculosis. I focused on image analysis and evaluating the ResNet50 and EfficientNetB0 models.",
+      "alt": "An illustration of a lung scan on layers of glass"
+    },
+    "planit": {
+      "title": "PlanIt",
+      "role": "UI/UX design",
+      "text": "I designed a mobile app concept for finding nearby venues and event organizers. In Figma, I mapped out personalized recommendations and designed four screens for Home, Explore, Activity, and Profile.",
+      "alt": "An illustrated location pin above a miniature city"
+    },
+    "toxicity": {
+      "title": "Implicit toxicity detection",
+      "role": "Natural language processing research",
+      "text": "I studied how to identify harmful social media comments when their meaning is implicit. I used large language models and added conversational context to analyze the posts.",
+      "alt": "An illustration of two overlapping glass and metal speech bubbles"
+    }
   },
   "experience": {
-    "sectionKicker": "Experience",
-    "sectionTitle": "Beyond the code",
-    "items": [{ "title": "Program EESE", "role": "Anti-bullying Education Volunteer", "period": "2024", "description": "Educating middle school students about the dangers of bullying and building a safe, positive learning environment through interactive sessions." }]
+    "title": "Experience",
+    "role": "Anti-bullying education volunteer",
+    "text": "In interactive sessions with middle school students, I discussed the effects of bullying and ways to make their classroom a safer place for their peers."
   },
-  "stats": [
-    { "label": "Projects" },
-    { "label": "Skills" },
-    { "label": "Tech Areas" },
-    { "label": "Graduating" }
-  ],
   "contact": {
-    "sectionKicker": "Contact",
-    "sectionTitle": "Let's Connect",
-    "status": "Currently online · Average reply: ~2 hours",
-    "headline": "Let's build something together",
-    "body": "I'm open to discussions about technology, project collaboration, or internship opportunities. The fastest way to reach me is via WhatsApp.",
-    "whatsapp": "Chat on WhatsApp",
-    "email": "Email",
-    "linkedin": "LinkedIn"
-  },
-  "footer": { "builtWith": "Built with React + Tailwind CSS" },
-  "whatsapp": { "message": "Hello Nandana, I would like to discuss technology / project collaboration." }
+    "title": "Let’s connect",
+    "body": "I’m open to internships in software engineering, AI, and data analysis. Get in touch to discuss an opportunity or work on a project together.",
+    "whatsapp": "Hi Nandana, I’d like to discuss an internship opportunity or a project collaboration.",
+    "copy": "Copy email address",
+    "copied": "Email copied",
+    "copyError": "Select the email address to copy it manually."
+  }
 }

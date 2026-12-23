@@ -1,0 +1,290 @@
+/* Hardware scales with the card. The stage stays put while the rig moves. */
+.badge-stage {
+  --card-width: clamp(235px, min(22.3vw, 36svh), 338px);
+  position: relative;
+  width: var(--card-width);
+  aspect-ratio: 0.745;
+  justify-self: center;
+  margin: 0 0 0 5%;
+  font-size: calc(var(--card-width) / 100);
+  isolation: isolate;
+}
+
+.badge-rig {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.badge-handle {
+  display: block;
+  height: 100%;
+  width: 100%;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  border-radius: 6em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.badge-handle:active { cursor: grabbing; }
+.badge-handle:focus-visible { outline: none; }
+.badge-handle:focus-visible .id-card { outline: 3px solid var(--accent); outline-offset: 6px; }
+.badge-rig[data-moving] ~ .drag-note { opacity: 0; }
+
+.id-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 12em 4.8em 0;
+  transform: rotate(6deg);
+  transform-origin: 50% var(--hook-y);
+  border-radius: 6em;
+  color: #191a1c;
+  background: linear-gradient(126deg, #fafaf8, #e6e6e4 75%, #f6f6f4);
+  box-shadow: inset 0 0 0 1px #ffffffca, inset 0 -1px 2px #979897,
+    1px 2px 0 #969694, 3px 4px 1px #525350,
+    4px 7px 9px rgb(0 0 0 / 25%), 10px 25px 40px -6px rgb(0 0 0 / 38%);
+}
+
+.punch {
+  position: absolute;
+  inset: 4.3em 38.3em auto;
+  height: 3.8em;
+  background: #151616;
+  box-shadow: inset 0 2px 2px #050605, 0 1px 1px #fff, 0 -1px 1px #90918e;
+  border-radius: 5em;
+}
+
+.badge-photo {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 0;
+  border-radius: 3.1em;
+  overflow: hidden;
+  background: #393939;
+}
+
+.badge-photo picture, .badge-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.badge-photo img {
+  object-fit: cover;
+  object-position: center 57%;
+  filter: grayscale(1) contrast(1.12);
+  pointer-events: none;
+}
+
+.badge-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(255 255 255 / 10%), transparent 47%);
+  box-shadow: inset 0 0 0 1px #15161829;
+  border-radius: inherit;
+}
+
+.badge-photo .photo-mark {
+  position: absolute;
+  top: 4.6em;
+  right: 4.5em;
+  width: 9.5em;
+  background-color: #c0ff6c;
+}
+
+.badge-footer {
+  height: 25em;
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+
+.badge-label {
+  display: grid;
+  gap: 1.2em;
+  line-height: 1.2;
+}
+
+.badge-label strong {
+  font-size: 5.55em;
+  letter-spacing: -0.03em;
+  font-weight: 750;
+}
+
+.badge-label > span {
+  font: 600 3.25em/1.25 'Consolas', monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #444648;
+}
+
+.barcode {
+  height: 12.5em;
+  width: 22em;
+  background: repeating-linear-gradient(90deg, currentColor 0 .55em, transparent .55em 1.2em,
+    currentColor 1.2em 1.5em, transparent 1.5em 2.4em, currentColor 2.4em 3.55em,
+    transparent 3.55em 4em, currentColor 4em 4.3em, transparent 4.3em 4.8em,
+    currentColor 4.8em 5.6em, transparent 5.6em 6.3em);
+}
+
+/* Woven ribbon, brushed metal swivel and plastic clip */
+.lanyard {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% - var(--hook-y));
+  left: 50%;
+  width: 14em;
+  height: var(--strap-length, 0px);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotate(var(--strap-angle, 0rad));
+  pointer-events: none;
+  filter: drop-shadow(3px 5px 3px rgb(0 0 0 / 32%));
+}
+
+.ribbon {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6em;
+  position: absolute;
+  inset: -6em 1em 15.2em;
+  padding-bottom: 4em;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(125deg, #ffffff0a 0 1px, #00000026 1px 2px),
+    linear-gradient(90deg, #0b0c0d, #303132 12%, #1b1c1d 21%, #222325 70%, #333436 90%, #080909);
+  border-inline: 1px solid #353638;
+  border-radius: 0 0 1em 1em;
+}
+
+.ribbon-print {
+  flex: none;
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  writing-mode: vertical-rl;
+  font: 700 3.7em/1 'Geist', sans-serif;
+  letter-spacing: .02em;
+  color: #d1d1d1;
+}
+
+.ribbon-print .mark {
+  width: 1.25em;
+  transform: rotate(90deg);
+  background: #baff67;
+}
+
+.buckle {
+  position: absolute;
+  width: 100%;
+  height: 10em;
+  bottom: 12.5em;
+  left: 0;
+  border-radius: 1.4em;
+  background: linear-gradient(90deg, #171719, #454649 9%, #171819 20%, #202122 68%, #454647 90%, #101113);
+  border-block: .5em solid #111214;
+  box-shadow: inset 0 1px #58585a, 0 2px 1px #070709;
+}
+
+.buckle::after {
+  content: '';
+  display: block;
+  height: 1em;
+  margin: 3.8em 2em;
+  border-top: 1px solid #535556;
+  border-bottom: 1px solid #141414;
+}
+
+.clasp {
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 9.8em;
+  border-radius: 1.1em 1.1em 2.1em 2.1em;
+  background: linear-gradient(90deg, #4c4e50, #dedede 10%, #747679 21%, #cbcccf 58%, #fafafa 75%, #7d7e7f 94%, #434346);
+  box-shadow: inset 0 -1px 3px #303235, 1px 1px 1px #161719;
+}
+
+.clasp::before {
+  content: '';
+  position: absolute;
+  width: 55%;
+  height: 3.5em;
+  bottom: 100%;
+  left: 22.5%;
+  background: linear-gradient(90deg, #555, #d8dadc 32%, #707373 62%, #bcbdbf);
+  box-shadow: inset 0 -1px 1px #222;
+}
+
+.clasp::after {
+  content: '';
+  position: absolute;
+  inset: 2em 2.3em auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(50deg, #636566, #eee);
+  box-shadow: 0 .4em .3em #333;
+}
+
+.drag-note {
+  position: absolute;
+  top: 104%;
+  left: 83%;
+  display: flex;
+  align-items: flex-end;
+  gap: .15em;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+  color: var(--secondary);
+  font: 500 clamp(19px, 1.55vw, 25px)/1.1 'Caveat', cursive;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+
+.drag-note svg {
+  width: 2.6em;
+  margin-bottom: 0.55em;
+  transform: rotate(13deg);
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1099px) {
+  .badge-stage { --card-width: clamp(205px, 23.7vw, 255px); }
+  .drag-note { left: 64%; top: 105%; }
+}
+
+@media (max-width: 767px) {
+  .badge-stage {
+    --card-width: clamp(148px, 21svh, 196px);
+    margin: 0 auto;
+    grid-row: 1;
+  }
+  .drag-note { left: 89%; top: 88%; transform: rotate(-10deg); }
+  .drag-note svg { width: 1.8em; margin-bottom: .9em; }
+}
+
+@media (max-width: 419px) {
+  .drag-note { left: 91%; flex-direction: column; align-items: center; gap: 0; font-size: 18px; }
+  .drag-note svg { margin: 0 0 0 -.6em; transform: rotate(27deg); }
+}
+
+@media (max-width: 355px) {
+  .drag-note { display: none; }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  .badge-stage { --card-width: clamp(114px, 19.7svh, 128px); }
+}
