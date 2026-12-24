@@ -7,6 +7,7 @@
     "skills": "Skills",
     "projects": "Projects",
     "experience": "Experience",
+    "certificate": "Certificate",
     "contact": "Contact",
     "open": "Open menu",
     "close": "Close menu",
@@ -48,10 +49,56 @@
   },
   "projects": {
     "title": "Selected projects",
+    "gallery": {
+      "view": "View designs",
+      "previous": "Previous screen",
+      "next": "Next screen",
+      "close": "Close gallery"
+    },
+    "masakada": {
+      "title": "MasakAda",
+      "role": "UI/UX design · BINUS University team project",
+      "text": "I designed the setup flow so people can find recipes using the ingredients and equipment they already have. Recipes missing just one ingredient appear in a separate list.",
+      "screens": [
+        {
+          "title": "Choose ingredients",
+          "description": "Ingredients are grouped by category. The Continue button shows how many items are selected, and users can enter quantities later.",
+          "alt": "Ingredient picker with six ingredients selected across three categories"
+        },
+        {
+          "title": "Cooking preferences",
+          "description": "Users choose their equipment and skill level. Someone with only a rice cooker, for example, can deselect the stove.",
+          "alt": "Basic and optional kitchen equipment with cooking skill levels"
+        },
+        {
+          "title": "Pantry staples",
+          "description": "Water, salt and cooking oil are preselected. Users only need to enter their usual seasonings once.",
+          "alt": "Default pantry staples and additional seasonings"
+        }
+      ]
+    },
     "tb": {
       "title": "TB detection",
       "role": "Data analysis & machine learning",
-      "text": "I designed a system to classify chest X-rays for signs of tuberculosis. I focused on image analysis and evaluating the ResNet50 and EfficientNetB0 models.",
+      "text": "I fine-tuned the last block of ResNet50 to classify chest X-rays. On {{images}} held-out images from a public dataset, errors fell from {{errorsBefore}} to {{errorsAfter}} and the TB F1 score rose from {{f1Before}} to {{f1After}}.",
+      "download": "Download notebook",
+      "results": "View results",
+      "close": "Hide results",
+      "validation": "In a 2026 experiment, I compared training the classification head alone with also fine-tuning the last residual block. I selected each model’s decision threshold on the validation set.",
+      "format": "Test image format",
+      "original": "No recompression",
+      "compressed": "JPEG 85",
+      "test": "{{images}} test images · {{format}}",
+      "metric": "Metric",
+      "base": "Baseline",
+      "accuracy": "Accuracy",
+      "f1": "TB F1 score",
+      "precision": "TB precision",
+      "recall": "TB recall",
+      "specificity": "Specificity",
+      "fn": "Missed TB",
+      "fp": "False positives",
+      "limitations": "Predicting labels from the data source alone achieved {{accuracy}} accuracy. These findings apply to this dataset and have not been validated for clinical diagnosis.",
       "alt": "An illustration of a lung scan on layers of glass"
     },
     "planit": {
@@ -71,6 +118,13 @@
     "title": "Experience",
     "role": "Anti-bullying education volunteer",
     "text": "In interactive sessions with middle school students, I discussed the effects of bullying and ways to make their classroom a safer place for their peers."
+  },
+  "certificate": {
+    "date": "October 4, 2026",
+    "view": "View certificate",
+    "download": "Download certificate",
+    "close": "Close certificate",
+    "alt": "TestGrid University certificate for Nandana Fawaz A, Introduction to Software Testing - Level 1, October 4, 2026, ID TGZQEJHBSKGB"
   },
   "contact": {
     "title": "Let’s connect",

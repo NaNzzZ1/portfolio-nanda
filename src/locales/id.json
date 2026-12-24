@@ -7,6 +7,7 @@
     "skills": "Keterampilan",
     "projects": "Proyek",
     "experience": "Pengalaman",
+    "certificate": "Sertifikat",
     "contact": "Kontak",
     "open": "Buka menu",
     "close": "Tutup menu",
@@ -48,10 +49,56 @@
   },
   "projects": {
     "title": "Proyek pilihan",
+    "gallery": {
+      "view": "Lihat desain",
+      "previous": "Layar sebelumnya",
+      "next": "Layar berikutnya",
+      "close": "Tutup galeri"
+    },
+    "masakada": {
+      "title": "MasakAda",
+      "role": "Desain UI/UX · Proyek tim BINUS University",
+      "text": "Saya merancang alur pemilihan bahan dan alat dapur agar pengguna bisa menemukan resep tanpa harus berbelanja. Resep yang masih kurang satu bahan tampil di bagian terpisah.",
+      "screens": [
+        {
+          "title": "Pilih bahan",
+          "description": "Pengguna memilih bahan per kategori dan bisa mengisi takarannya nanti. Tombol Lanjut menampilkan jumlah bahan yang dipilih.",
+          "alt": "Layar pemilihan bahan dengan enam bahan terpilih dari tiga kategori"
+        },
+        {
+          "title": "Atur cara memasak",
+          "description": "Pengguna memilih alat dapur dan tingkat keahlian. Misalnya, pengguna yang hanya punya rice cooker bisa menonaktifkan kompor.",
+          "alt": "Pilihan alat dasar, alat tambahan, dan tingkat keahlian memasak"
+        },
+        {
+          "title": "Tandai bahan pokok",
+          "description": "Air, garam, dan minyak goreng sudah terpilih. Bumbu yang selalu tersedia cukup dicatat sekali.",
+          "alt": "Daftar bahan pokok bawaan dan pilihan bumbu tambahan"
+        }
+      ]
+    },
     "tb": {
       "title": "Deteksi TB",
       "role": "Analisis data & machine learning",
-      "text": "Saya merancang sistem klasifikasi citra rontgen dada untuk mengenali indikasi tuberkulosis. Fokus saya pada analisis citra dan evaluasi model ResNet50 serta EfficientNetB0.",
+      "text": "Saya melatih ulang blok terakhir ResNet50 untuk mengklasifikasikan rontgen dada. Pada {{images}} citra uji dari dataset publik, kesalahan turun dari {{errorsBefore}} menjadi {{errorsAfter}} dan F1 kelas TB naik dari {{f1Before}} menjadi {{f1After}}.",
+      "download": "Unduh notebook",
+      "results": "Lihat hasil",
+      "close": "Tutup hasil",
+      "validation": "Dalam eksperimen 2026, saya membandingkan model yang hanya dilatih di lapisan klasifikasi dengan model yang juga dilatih di blok terakhir. Saya memilih ambang prediksi masing-masing dari data validasi.",
+      "format": "Format citra uji",
+      "original": "Tanpa kompresi ulang",
+      "compressed": "JPEG 85",
+      "test": "{{images}} citra uji · {{format}}",
+      "metric": "Metrik",
+      "base": "Model awal",
+      "accuracy": "Akurasi",
+      "f1": "F1 kelas TB",
+      "precision": "Presisi TB",
+      "recall": "Recall TB",
+      "specificity": "Spesifisitas",
+      "fn": "TB terlewat",
+      "fp": "Positif palsu",
+      "limitations": "Hanya dengan menebak label dari asal data, akurasi sudah mencapai {{accuracy}}. Hasil ini terbatas pada dataset tersebut dan belum divalidasi untuk diagnosis klinis.",
       "alt": "Ilustrasi pemindaian citra paru-paru pada beberapa lapisan kaca"
     },
     "planit": {
@@ -71,6 +118,13 @@
     "title": "Pengalaman",
     "role": "Relawan edukasi antiperundungan",
     "text": "Dalam sesi interaktif bersama siswa SMP, saya membahas dampak perundungan dan cara menciptakan lingkungan belajar yang aman bagi teman sekelas."
+  },
+  "certificate": {
+    "date": "4 Oktober 2026",
+    "view": "Lihat sertifikat",
+    "download": "Unduh sertifikat",
+    "close": "Tutup sertifikat",
+    "alt": "Sertifikat TestGrid University untuk Nandana Fawaz A, Introduction to Software Testing - Level 1, 4 Oktober 2026, ID TGZQEJHBSKGB"
   },
   "contact": {
     "title": "Mari terhubung",

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Globe2, Menu, Moon, Sun, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact']
+const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'certificate', 'contact']
 
 function useActiveSection() {
   const [active, setActive] = useState('hero')

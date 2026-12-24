@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowUp, ArrowUpRight, BrainCircuit, ChartNoAxesColumn, Check, CodeXml,
-  Copy, Database, Download, GraduationCap, Linkedin, MapPin, PenTool,
+  Copy, Database, Download, GraduationCap, Linkedin, MapPin, Maximize2, PenTool, X,
 } from 'lucide-react'
 import Github from '@icons-pack/react-simple-icons/icons/SiGithub'
 import Whatsapp from '@icons-pack/react-simple-icons/icons/SiWhatsapp'
@@ -18,6 +18,7 @@ import Header from './components/Header'
 import PhotoBadge from './components/PhotoBadge'
 import Projects from './components/Projects'
 import cv from './assets/Nandana_Fawaz_AlAziz_CV.pdf?url'
+import certificate from './assets/testgrid-software-testing-level-1.jpg'
 
 const github = 'https://github.com/NaNzzZ1'
 const linkedin = 'https://www.linkedin.com/in/nandana-fawaz-al-aziz-23b1b3326/'
@@ -98,8 +99,8 @@ function Skills() {
   const { t } = useTranslation()
   const skills = [
     ['code', CodeXml, 'Python, Java, C, C++'],
-    ['ai', BrainCircuit, [t('skills.classification'), 'CNN', 'PyTorch', 'TensorFlow', 'ResNet50', 'EfficientNetB0'].join(', ')],
-    ['data', ChartNoAxesColumn, [t('skills.cleaning'), 'EDA', 'confusion matrix', 'ROC-AUC', t('skills.stats')].join(', ')],
+    ['ai', BrainCircuit, [t('skills.classification'), 'CNN', 'PyTorch', 'TensorFlow', 'ResNet50'].join(', ')],
+    ['data', ChartNoAxesColumn, [t('skills.cleaning'), 'EDA', 'confusion matrix', t('skills.stats')].join(', ')],
     ['database', Database, [t('skills.design'), 'ERD', 'SQL', 'MySQL', t('skills.normalization')].join(', ')],
     ['tools', PenTool, 'Figma, Git, Android Studio, VS Code, Eclipse'],
   ]
@@ -130,6 +131,46 @@ function Experience() {
         </div>
         <p className="volunteer-role">{t('experience.role')}</p>
         <p className="prose">{t('experience.text')}</p>
+      </article>
+    </section>
+  )
+}
+
+function Certificate() {
+  const { t } = useTranslation()
+  const dialog = useRef(null)
+  const course = 'Introduction to Software Testing - Level 1'
+  return (
+    <section id="certificate" className="wrap section split-section" aria-labelledby="certificate-title">
+      <h2 id="certificate-title">{t('nav.certificate')}</h2>
+      <article className="certificate-entry">
+        <div>
+          <p className="project-role">TestGrid University</p>
+          <h3 lang="en">{course}</h3>
+          <p className="prose"><time dateTime="2026-10-04">{t('certificate.date')}</time></p>
+          <button type="button" className="button secondary" aria-haspopup="dialog"
+            onClick={() => dialog.current.showModal()}>
+            <Maximize2 size={16} aria-hidden="true" />{t('certificate.view')}
+          </button>
+        </div>
+        <button type="button" className="certificate-preview" aria-label={t('certificate.view') + ' · ' + course}
+          aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+          <img src={certificate} width="1200" height="1599" alt="" loading="lazy" />
+        </button>
+        <dialog className="certificate-dialog" ref={dialog} aria-label={course}
+          onClick={event => { if (event.target === event.currentTarget) dialog.current.close() }}>
+          <div>
+            <img src={certificate} width="1200" height="1599" loading="lazy"
+              alt={t('certificate.alt')} />
+            <div className="certificate-controls">
+              <a href={certificate} download="Nandana-TestGrid-Level-1.jpg">
+                <Download size={17} aria-hidden="true" />{t('certificate.download')}
+              </a>
+              <button type="button" className="icon-button" aria-label={t('certificate.close')}
+                onClick={() => dialog.current.close()}><X size={20} aria-hidden="true" /></button>
+            </div>
+          </div>
+        </dialog>
       </article>
     </section>
   )
@@ -206,6 +247,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
+        <Certificate />
         <Contact />
       </main>
       <footer>
