@@ -27,8 +27,8 @@
   },
   "about": {
     "title": "Tentang saya",
-    "intro": "Saya tertarik pada cara komputer membaca gambar dan memahami makna di balik kalimat.",
-    "body": "Saya mahasiswa tahun ketiga di BINUS University. Dalam proyek kuliah, saya menggunakan CNN untuk menganalisis rontgen dada dan model bahasa untuk meneliti komentar berbahaya di media sosial.",
+    "intro": "Saya tertarik membangun aplikasi yang mudah digunakan dan menulis kode yang mudah dipahami oleh tim.",
+    "body": "Saya mahasiswa tahun ketiga Computer Science di BINUS University. Dalam pengembangan perangkat lunak, saya paling menikmati proses memecah masalah menjadi fitur kecil, menguji cara kerjanya, lalu memperbaiki detail yang memengaruhi pengalaman pengguna.",
     "location": "Indonesia",
     "education": "Pendidikan",
     "graduation": "Target lulus 2028",
@@ -80,14 +80,23 @@
     "tb": {
       "title": "Deteksi TB",
       "role": "Analisis data & machine learning",
-      "text": "Saya melatih ulang blok terakhir ResNet50 untuk mengklasifikasikan rontgen dada. Pada {{images}} citra uji dari dataset publik, kesalahan turun dari {{errorsBefore}} menjadi {{errorsAfter}} dan F1 kelas TB naik dari {{f1Before}} menjadi {{f1After}}.",
+      "text": "Saya melatih ulang blok terakhir ResNet50 untuk mengklasifikasikan rontgen dada. Dalam validasi silang lima lipatan, rata-rata F1 kelas TB naik dari {{f1Before}} menjadi {{f1After}}. Pada {{images}} citra uji terpisah, kesalahan turun dari {{errorsBefore}} menjadi {{errorsAfter}}.",
       "download": "Unduh notebook",
       "results": "Lihat hasil",
       "close": "Tutup hasil",
-      "validation": "Dalam eksperimen 2026, saya membandingkan model yang hanya dilatih di lapisan klasifikasi dengan model yang juga dilatih di blok terakhir. Saya memilih ambang prediksi masing-masing dari data validasi.",
-      "format": "Format citra uji",
-      "original": "Tanpa kompresi ulang",
+      "evaluation": "Pilih jenis evaluasi",
+      "original": "Uji utama",
       "compressed": "JPEG 85",
+      "folds": "5 lipatan",
+      "explanation": {
+        "original": "Pada model awal, saya hanya melatih lapisan klasifikasi. Pada model kedua, saya juga melatih blok terakhir ResNet50. Saya menentukan ambang setiap model dari data validasi.",
+        "compressed": "Saya mengompresi salinan gambar uji ke JPEG kualitas 85 tanpa mengubah bobot atau ambang model. Kompresi membuat lebih banyak gambar normal keliru ditandai sebagai TB.",
+        "folds": "Saya membagi data latih dan validasi menjadi lima bagian. Setiap putaran memakai tiga bagian untuk pelatihan, satu untuk memilih ambang dan bobot, serta satu untuk evaluasi. Data uji utama tetap terpisah."
+      },
+      "development": "Validasi silang · {{images}} citra latih dan validasi",
+      "foldOutcome": "Jika semua lipatan digabung, jumlah kesalahan turun dari {{before}} menjadi {{after}}. Setelah fine-tuning, {{missed}} dari {{positive}} citra berlabel TB masih diprediksi normal.",
+      "fold": "Lipatan {{number}}",
+      "mean": "Rata-rata",
       "test": "{{images}} citra uji · {{format}}",
       "metric": "Metrik",
       "base": "Model awal",
@@ -98,7 +107,7 @@
       "specificity": "Spesifisitas",
       "fn": "TB terlewat",
       "fp": "Positif palsu",
-      "limitations": "Hanya dengan menebak label dari asal data, akurasi sudah mencapai {{accuracy}}. Hasil ini terbatas pada dataset tersebut dan belum divalidasi untuk diagnosis klinis.",
+      "limitations": "Pada uji utama, menebak label dari sumber gambar saja menghasilkan akurasi {{accuracy}}. Hasil eksperimen ini terbatas pada dataset tersebut dan belum divalidasi untuk diagnosis klinis.",
       "alt": "Ilustrasi pemindaian citra paru-paru pada beberapa lapisan kaca"
     },
     "planit": {

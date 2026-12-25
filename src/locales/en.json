@@ -27,8 +27,8 @@
   },
   "about": {
     "title": "About me",
-    "intro": "I’m interested in how computers interpret images and read between the lines.",
-    "body": "I’m in my third year at BINUS University. In my coursework, I’ve used convolutional neural networks to analyze chest X-rays and language models to study harmful comments on social media.",
+    "intro": "I’m interested in building apps that are easy to use and writing code my teammates can understand.",
+    "body": "I’m a third-year Computer Science student at BINUS University. What I enjoy most about software engineering is breaking a problem down into small features, testing how they work, and refining the details that shape the user experience.",
     "location": "Indonesia",
     "education": "Education",
     "graduation": "Expected graduation in 2028",
@@ -80,14 +80,23 @@
     "tb": {
       "title": "TB detection",
       "role": "Data analysis & machine learning",
-      "text": "I fine-tuned the last block of ResNet50 to classify chest X-rays. On {{images}} held-out images from a public dataset, errors fell from {{errorsBefore}} to {{errorsAfter}} and the TB F1 score rose from {{f1Before}} to {{f1After}}.",
+      "text": "I fine-tuned the last block of ResNet50 to classify chest X-rays. Mean TB F1 rose from {{f1Before}} to {{f1After}} across five folds. On a separate test set of {{images}} images, errors fell from {{errorsBefore}} to {{errorsAfter}}.",
       "download": "Download notebook",
       "results": "View results",
       "close": "Hide results",
-      "validation": "In a 2026 experiment, I compared training the classification head alone with also fine-tuning the last residual block. I selected each model’s decision threshold on the validation set.",
-      "format": "Test image format",
-      "original": "No recompression",
+      "evaluation": "Choose evaluation",
+      "original": "Test set",
       "compressed": "JPEG 85",
+      "folds": "5 folds",
+      "explanation": {
+        "original": "I trained only the classification head for the baseline. For the second model, I also fine-tuned the last block of ResNet50. I selected each decision threshold on the validation set.",
+        "compressed": "I compressed copies of the test images at JPEG quality 85 without changing the weights or thresholds. Both models flagged more normal images as TB after compression.",
+        "folds": "I split the training and validation images into five folds. Each round used three for training, one for model and threshold selection, and one for evaluation. The main test set stayed separate."
+      },
+      "development": "Cross-validation · {{images}} development images",
+      "foldOutcome": "Across all folds, errors fell from {{before}} to {{after}}. After fine-tuning, the models still classified {{missed}} of {{positive}} images labeled TB as normal.",
+      "fold": "Fold {{number}}",
+      "mean": "Mean",
       "test": "{{images}} test images · {{format}}",
       "metric": "Metric",
       "base": "Baseline",
@@ -98,7 +107,7 @@
       "specificity": "Specificity",
       "fn": "Missed TB",
       "fp": "False positives",
-      "limitations": "Predicting labels from the data source alone achieved {{accuracy}} accuracy. These findings apply to this dataset and have not been validated for clinical diagnosis.",
+      "limitations": "Predicting labels from the data source alone achieved {{accuracy}} accuracy on the main test set. These findings apply to this dataset and have not been validated for clinical diagnosis.",
       "alt": "An illustration of a lung scan on layers of glass"
     },
     "planit": {

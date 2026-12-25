@@ -531,8 +531,9 @@ time {
 .tb-results .prose { font-size: 15px; }
 .tb-toggle {
   display: flex;
+  max-width: 100%;
   width: fit-content;
-  margin: 18px 0 14px;
+  margin: 0 0 14px;
   padding: 3px;
   border: 1px solid var(--border);
   border-radius: 11px;
@@ -541,12 +542,15 @@ time {
 }
 .tb-toggle button { font-size: 14px; padding: 8px 14px; min-height: 40px; font-weight: 550; border-radius: 8px; }
 .tb-toggle button[aria-pressed="true"] { color: var(--ink); background: var(--accent); }
-.tb-results table { width: 100%; text-align: right; font-variant-numeric: tabular-nums; margin-bottom: 15px; }
+.tb-results table { width: 100%; text-align: right; font-variant-numeric: tabular-nums; margin-block: 15px; }
 .tb-results caption { padding-bottom: 6px; color: var(--secondary); font-size: 14px; text-align: left; }
 .tb-results th, .tb-results td { border-bottom: 1px solid var(--line); padding: 8px 2px; font-size: 15px; }
 .tb-results th { color: var(--secondary); font-weight: 500; }
 .tb-results tr > :first-child { text-align: left; }
 .tb-results tr > :last-child { color: var(--accent); font-weight: 550; }
+.tb-results .tb-mean > * { font-weight: 650; border-top: 1px solid var(--border); }
+.tb-results .tb-mean th { color: var(--title); }
+.tb-results .tb-outcome { color: var(--title); margin-bottom: 12px; }
 
 .certificate-entry {
   display: grid;

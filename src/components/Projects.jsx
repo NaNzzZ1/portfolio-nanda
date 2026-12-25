@@ -12,7 +12,7 @@ import toxicity from '../assets/projects/toxicity.webp'
 
 const projects = [
   { id: 'masakada', year: 2026, screens: [pantry, preferences, staples], tools: ['Figma', 'User Flow', 'Mobile UI'] },
-  { id: 'tb', year: 2025, updated: 2026, image: tb, tools: ['Python', 'PyTorch', 'ResNet50', 'OpenCV'] },
+  { id: 'tb', year: 2025, image: tb, tools: ['Python', 'PyTorch', 'ResNet50', 'OpenCV'] },
   { id: 'planit', year: 2026, image: planit, tools: ['Figma', 'Mobile UI', 'Design System'] },
   { id: 'toxicity', year: 2026, image: toxicity, tools: ['NLP', 'LLM', 'Contextual Augmentation'] },
 ]
@@ -29,7 +29,7 @@ export default function Projects() {
     <section className="wrap section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">{t('projects.title')}</h2>
       <div className="project-showcase">
-        {projects.map(({ id, image, screens, tools, year, updated }) => {
+        {projects.map(({ id, image, screens, tools, year }) => {
           const selected = selection.id === id
           const open = selected && selection.expanded
           const project = t('projects.' + id, { returnObjects: true })
@@ -40,7 +40,7 @@ export default function Projects() {
                   aria-controls={id + '-details'}
                   onClick={() => setSelection({ id, expanded: !open })}>
                   <span>{project.title}</span>
-                  <time dateTime={String(updated ?? year)}>{updated ? `${year}–${updated}` : year}</time>
+                  <time dateTime={String(year)}>{year}</time>
                   {open ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
                 </button>
               </h3>

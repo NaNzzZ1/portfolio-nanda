@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "test": "node --test tests/tb-results.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
